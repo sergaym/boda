@@ -10,6 +10,12 @@ export const wedding = {
     venue: "La Cañada Honda",
     mapsUrl: "https://maps.google.com/?q=La+Ca%C3%B1ada+Honda+Murcia",
   },
+  images: {
+    facade: { src: "/fachada.jpg", width: 2088, height: 1394 },
+    stairs: { src: "/escalera.png", width: 2090, height: 1390 },
+    gardens: { src: "/jardines.jpeg", width: 1920, height: 2560 },
+    setup: { src: "/montaje.jpg", width: 1068, height: 1600 },
+  },
   hero: {
     tagline: "Nos casamos",
   },

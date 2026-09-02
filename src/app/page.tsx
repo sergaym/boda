@@ -1,8 +1,18 @@
+import Image from "next/image";
 import { Countdown } from "@/components/Countdown";
 import { wedding } from "@/config/wedding";
 
-const { couple, dateLabel, location, hero, message, story, logistics, rsvp } =
-  wedding;
+const {
+  couple,
+  dateLabel,
+  location,
+  hero,
+  message,
+  story,
+  logistics,
+  images,
+  rsvp,
+} = wedding;
 
 export default function Home() {
   return (
@@ -24,6 +34,13 @@ export default function Home() {
         {location.venue} · {location.city}
       </p>
 
+      <Photo
+        image={images.facade}
+        alt="La Cañada Honda"
+        className="mt-12 aspect-[4/3]"
+        priority
+      />
+
       <p className="mt-12 max-w-sm text-lg font-light leading-relaxed text-foreground/80">
         {message}
       </p>
@@ -39,6 +56,11 @@ export default function Home() {
 
       <section className="mt-20">
         <h2 className="font-script text-4xl text-accent">{story.title}</h2>
+        <Photo
+          image={images.stairs}
+          alt="Escalera de La Cañada Honda"
+          className="mt-8 aspect-[3/2]"
+        />
         <div className="mt-8 space-y-6">
           {story.paragraphs.map((paragraph, i) => (
             <p
@@ -49,6 +71,25 @@ export default function Home() {
             </p>
           ))}
         </div>
+      </section>
+
+      <Wave className="mt-20" />
+
+      <section className="mt-20">
+        <h2 className="font-script text-4xl text-accent">El banquete</h2>
+        <p className="mt-4 text-lg font-light leading-relaxed text-foreground/80">
+          Celebraremos en La Cañada Honda, entre jardines y luz de atardecer.
+        </p>
+        <Photo
+          image={images.gardens}
+          alt="Jardines de La Cañada Honda al atardecer"
+          className="mt-8 aspect-[3/4]"
+        />
+        <Photo
+          image={images.setup}
+          alt="Montaje del banquete en La Cañada Honda"
+          className="mt-6 aspect-[3/4]"
+        />
       </section>
 
       <Wave className="mt-20" />
@@ -91,6 +132,35 @@ export default function Home() {
         </a>
       </section>
     </main>
+  );
+}
+
+type ImageData = { src: string; width: number; height: number };
+
+function Photo({
+  image,
+  alt,
+  className = "",
+  priority = false,
+}: {
+  image: ImageData;
+  alt: string;
+  className?: string;
+  priority?: boolean;
+}) {
+  return (
+    <div
+      className={`relative w-full overflow-hidden rounded-sm shadow-sm ${className}`}
+    >
+      <Image
+        src={image.src}
+        alt={alt}
+        fill
+        sizes="(max-width: 448px) 100vw, 448px"
+        className="object-cover"
+        priority={priority}
+      />
+    </div>
   );
 }
 
