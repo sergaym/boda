@@ -40,6 +40,13 @@
       <feTurbulence type="fractalNoise" baseFrequency=".045" numOctaves="4" seed="7" result="t"/>
       <feDisplacementMap in="tex" in2="t" scale="7" xChannelSelector="R" yChannelSelector="G"/>
     </filter>
+    <!-- pulso a mano para los dibujos: ondula las rectas y les da un leve temblor -->
+    <filter id="hand" x="-3%" y="-3%" width="106%" height="106%">
+      <feTurbulence type="fractalNoise" baseFrequency=".018" numOctaves="2" seed="17" result="big"/>
+      <feDisplacementMap in="SourceGraphic" in2="big" scale="5" xChannelSelector="R" yChannelSelector="G" result="wave"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".22" numOctaves="1" seed="5" result="fine"/>
+      <feDisplacementMap in="wave" in2="fine" scale="1.1" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
     <!-- trazo -->
     <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
       <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="2" result="w"/>

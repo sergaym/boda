@@ -84,7 +84,7 @@ section{padding:clamp(2.5rem,7vw,5rem) 0}
 .draw .m{stroke-width:1.05}
 .draw .f{stroke-width:.5}
 .draw .h{stroke-width:.42;opacity:.85}
-.draw .b{stroke-dashoffset:0}
+.draw .b{stroke-dashoffset:0;filter:url(#hand)}
 .draw .fills{fill:#F0CB3E;transition:opacity .8s ease}
 
 /* programa */

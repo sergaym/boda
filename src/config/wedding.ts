@@ -32,7 +32,7 @@ export const wedding = {
     two: "Sergio",
     date: "Sábado, 6 de noviembre de 2027",
     where: "Catedral de Murcia y La Cañada Honda, Librilla",
-    /** Hasta dónde cuenta la cuenta atrás (hora de Murcia). Ajustar cuando se confirme la hora de la ceremonia. */
+    /** Hora de la ceremonia (hora de Murcia): hasta aquí cuenta la cuenta atrás. */
     countdownTo: "2027-11-06T12:00:00+01:00",
   },
   letter: [
@@ -123,7 +123,7 @@ export const wedding = {
         drawing: "catedral",
         title: "Ceremonia",
         when: "Catedral de Santa María, Murcia",
-        text: "Plaza del Cardenal Belluga. Hora por confirmar.",
+        text: "Plaza del Cardenal Belluga, a las 12:00.",
         map: "https://www.google.com/maps/search/?api=1&query=Catedral+de+Murcia",
       },
       {
