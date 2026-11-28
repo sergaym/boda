@@ -1,34 +1,42 @@
-import type { Metadata } from "next";
-import { Cormorant_Garamond, Dancing_Script } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Caveat, IM_Fell_DW_Pica, Kalam } from "next/font/google";
 import { wedding } from "@/config/wedding";
 import "./globals.css";
 
-const serif = Cormorant_Garamond({
-  variable: "--font-serif",
+const fell = IM_Fell_DW_Pica({
+  variable: "--font-fell",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: "400",
+  style: ["normal", "italic"],
 });
 
-const script = Dancing_Script({
-  variable: "--font-script",
+const caveat = Caveat({
+  variable: "--font-caveat",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "500"],
 });
 
-const { partnerOne, partnerTwo } = wedding.couple;
+const kalam = Kalam({
+  variable: "--font-kalam",
+  subsets: ["latin"],
+  weight: ["300", "400"],
+});
 
 export const metadata: Metadata = {
-  title: `${partnerOne} & ${partnerTwo} · ${wedding.dateLabel}`,
-  description: `Acompáñanos a celebrar nuestra boda en ${wedding.location.city}. ${wedding.dateLabel}.`,
+  title: wedding.title,
+  description: "Ana Belén y Sergio se casan el 6 de noviembre de 2027 en Murcia.",
+};
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="es"
-      className={`${serif.variable} ${script.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="es" data-theme="light" className={`${fell.variable} ${caveat.variable} ${kalam.variable}`}>
+      <body>{children}</body>
     </html>
   );
 }

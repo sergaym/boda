@@ -1,49 +1,142 @@
+/* Todo el contenido editable de la web. Los textos entre [corchetes] se pintan
+   en cursiva gris como pendientes de escribir. */
+
+export type FrameShape = "oval" | "window" | "arch" | "portal";
+export type Vignette = "murcia" | "madrid";
+
+export type Photo = {
+  /** Ruta en /public (p. ej. "/fotos/2008.jpg") o URL https. Vacío = hueco "foto". */
+  src: string;
+  alt?: string;
+  /** Inclinación del marco en grados. */
+  r: number;
+};
+
+export type Chapter =
+  | {
+      quiet?: false;
+      when: string;
+      title: string;
+      frame: FrameShape;
+      vignette?: Vignette;
+      text: string[];
+      photos: Photo[];
+      caption?: string;
+    }
+  | { quiet: true; text: string[] };
+
 export const wedding = {
-  couple: {
-    partnerOne: "Ana Belén",
-    partnerTwo: "Sergio",
-  },
-  date: new Date("2027-11-06T17:00:00"),
-  dateLabel: "6 de noviembre de 2027",
-  location: {
-    city: "Murcia",
-    venue: "La Cañada Honda",
-    mapsUrl: "https://maps.google.com/?q=La+Ca%C3%B1ada+Honda+Murcia",
-  },
-  images: {
-    facade: { src: "/fachada.jpg", width: 2088, height: 1394 },
-    stairs: { src: "/escalera.png", width: 2090, height: 1390 },
-    gardens: { src: "/jardines.jpeg", width: 1920, height: 2560 },
-    setup: { src: "/montaje.jpg", width: 1068, height: 1600 },
-  },
+  title: "Ana Belén y Sergio · 6 de noviembre de 2027",
   hero: {
-    tagline: "Nos casamos",
+    one: "Ana Belén",
+    two: "Sergio",
+    date: "Sábado, 6 de noviembre de 2027",
+    where: "Catedral de Murcia y La Cañada Honda, Librilla",
   },
-  message:
-    "Nos hace especial ilusión poder celebrar este día con vosotros. Gracias por acompañarnos y formar parte de este momento.",
-  story: {
-    title: "Nuestra historia",
-    paragraphs: [
-      "Nos conocimos con 14 años y desde entonces no nos hemos separado. Hemos crecido juntos, hemos aprendido juntos y hemos construido una vida entera de la mano.",
-      "Después de toda una vida compartida, hemos decidido celebrarlo. No queremos una gran boda: queremos un día íntimo, rodeados solo de la gente que de verdad importa.",
-      "Si estás leyendo esto es porque formas parte de esa historia. Gracias por acompañarnos.",
-    ],
-  },
-  logistics: {
-    title: "Detalles del día",
-    items: [
+  letter: [
+    "Llevamos juntos casi toda la vida. Muchos de vosotros habéis estado en buena parte de ella, en los momentos buenos y en los que no lo fueron tanto.",
+    "El 6 de noviembre de 2027 nos casamos, y queremos celebrarlo con vosotros.",
+  ],
+  signature: "Ana Belén y Sergio",
+  chapters: [
+    {
+      when: "Murcia, [años]",
+      title: "Desde pequeños",
+      frame: "oval",
+      vignette: "murcia",
+      text: ["[Cómo y dónde os conocisteis. Dos o tres líneas.]"],
+      photos: [
+        { src: "", r: -3 },
+        { src: "", r: 4 },
+      ],
+      caption: "[Pie de foto, lugar y año]",
+    },
+    {
+      when: "[Lugar], [años]",
+      title: "[Título del capítulo]",
+      frame: "window",
+      text: ["[La adolescencia: el instituto, los amigos, lo que recordáis de esa época.]"],
+      photos: [
+        { src: "", r: 2 },
+        { src: "", r: -4 },
+      ],
+      caption: "[Pie de foto]",
+    },
+    {
+      when: "[Lugar], [año]",
+      title: "[Cuando empezasteis]",
+      frame: "window",
+      text: ["[El momento en que pasasteis a ser pareja.]"],
+      photos: [
+        { src: "", r: -2 },
+        { src: "", r: 3 },
+        { src: "", r: -5 },
+      ],
+      caption: "[Pie de foto]",
+    },
+    {
+      when: "Madrid, [años]",
+      title: "De un sitio a otro",
+      frame: "arch",
+      vignette: "madrid",
+      text: ["[Las mudanzas, los estudios, los trabajos. A dónde os llevó la vida y cómo lo vivisteis juntos.]"],
+      photos: [
+        { src: "", r: 3 },
+        { src: "", r: -3 },
+      ],
+      caption: "[Pie de foto]",
+    },
+    {
+      quiet: true,
+      text: [
+        "También hubo años difíciles. No hace falta contarlos aquí, porque muchos de vosotros estuvisteis con nosotros en ellos.",
+      ],
+    },
+    {
+      when: "[Lugar], [años]",
+      title: "[Nuestra casa]",
+      frame: "arch",
+      text: ["[El presente: dónde vivís, cómo es vuestro día a día.]"],
+      photos: [
+        { src: "", r: -2 },
+        { src: "", r: 4 },
+      ],
+      caption: "[Pie de foto]",
+    },
+    {
+      when: "[Lugar], [fecha]",
+      title: "[La pedida]",
+      frame: "portal",
+      text: ["[Cómo fue la pedida.]"],
+      photos: [{ src: "", r: 0 }],
+      caption: "[Pie de foto]",
+    },
+  ] satisfies Chapter[] as Chapter[],
+  arrive: "Y hasta aquí hemos llegado.",
+  day: {
+    title: "El día",
+    lead: "Nos casamos por la mañana en la Catedral y lo celebramos después, todo el día, en La Cañada Honda.",
+    places: [
       {
-        label: "Ceremonia",
-        value: "17:00 h · La Cañada Honda",
+        drawing: "catedral",
+        title: "Misa",
+        when: "Catedral de Santa María, Murcia",
+        text: "Plaza del Cardenal Belluga. Hora por confirmar.",
+        map: "https://www.google.com/maps/search/?api=1&query=Catedral+de+Murcia",
       },
       {
-        label: "Cómo llegar",
-        value: "A las afueras de Murcia. Hay aparcamiento en el recinto.",
+        drawing: "canada-honda",
+        title: "Celebración",
+        when: "La Cañada Honda, Librilla",
+        text: "Después de la misa, comida y fiesta en la finca, a unos 25 km de Murcia.",
+        map: "https://www.google.com/maps/search/?api=1&query=La+Ca%C3%B1ada+Honda+Librilla+Murcia",
       },
     ],
   },
   rsvp: {
-    deadlineLabel: "Confirma tu asistencia",
-    email: "anabelenysergio@example.com",
+    title: "Confirmar asistencia",
+    lead: "Déjanos tus datos y los de quien venga contigo para tenerlo todo organizado.",
+    thanks: "Tenemos tu confirmación. Nos vemos el 6 de noviembre.",
   },
-} as const;
+  footer: "Ana Belén y Sergio, Murcia, 2027",
+};

@@ -1,0 +1,4 @@
+<svg viewBox="0 0 90 40" aria-hidden="true" overflow="visible">
+    <g filter="url(#pencil)"><use href="#leaf-c" x="1" y="9" width="40" height="16" transform="rotate(-14 20 16)"/><use href="#lemon-c" x="31.5" y="7" width="34" height="26"/><use href="#blossom-c" x="65" y="7" width="22" height="22"/></g>
+    <g filter="url(#wobble)"><use href="#leaf" x="0" y="8" width="40" height="16" transform="rotate(-14 20 16)"/><use href="#lemon" x="30" y="6" width="34" height="26"/><use href="#blossom" x="64" y="6" width="22" height="22"/></g>
+  </svg>
