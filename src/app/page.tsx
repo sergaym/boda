@@ -1,4 +1,5 @@
 import { Chapter } from "@/components/Chapter";
+import { Countdown } from "@/components/Countdown";
 import { DrawOnScroll } from "@/components/DrawOnScroll";
 import { LetterPaper } from "@/components/LetterPaper";
 import { RawSvg } from "@/components/RawSvg";
@@ -40,6 +41,7 @@ export default function Home() {
             </h1>
             <p className="date press">{hero.date}</p>
             <p className="where">{hero.where}</p>
+            <Countdown target={hero.countdownTo} />
 
             <nav className="nav" aria-label="Secciones">
               <a href="#historia">Nuestra historia</a>

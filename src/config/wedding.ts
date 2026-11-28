@@ -32,6 +32,8 @@ export const wedding = {
     two: "Sergio",
     date: "Sábado, 6 de noviembre de 2027",
     where: "Catedral de Murcia y La Cañada Honda, Librilla",
+    /** Hasta dónde cuenta la cuenta atrás (hora de Murcia). Ajustar cuando se confirme la hora de la misa. */
+    countdownTo: "2027-11-06T12:00:00+01:00",
   },
   letter: [
     "Llevamos juntos casi toda la vida. Muchos de vosotros habéis estado en buena parte de ella, en los momentos buenos y en los que no lo fueron tanto.",
